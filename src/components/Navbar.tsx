@@ -16,7 +16,6 @@ function Navbar() {
   const navLinks = (
     <>
       <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-      <Link to="/#products" onClick={() => setMenuOpen(false)}>Shop</Link>
     </>
   );
 
