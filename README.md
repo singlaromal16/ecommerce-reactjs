@@ -1,64 +1,112 @@
-### Introduction
-- This is a ecommerce app named ShopNow. It is built using React, Typescript, Tailwind CSS, Redux Toolkit, React Router,
+# ShopNow – E-commerce Frontend App
 
-### Links
-1. Site Link - https://shopnow-react.vercel.app/
+A modern, responsive e-commerce frontend application built with **React, TypeScript, Redux Toolkit and Tailwind CSS**. ShopNow provides a seamless shopping experience with product browsing, search, filtering, wishlist, cart management and checkout functionality.
 
+> A portfolio project demonstrating modern frontend development practices, reusable React components, state management, responsive design and API integration.
 
-# We'll divide the project into modules so you learn each concept while building it.
+## Live Demo
 
-Module 1 – Homepage
-- Navbar
-- Hero section
-- Categories
-- Featured products
-- Sale banner
-- Footer
+- **Live Website:** https://shopnow-react.vercel.app/
 
-Module 2 – Product listing
-- Product cards
-- Grid layout
-- Category filters
-- Price filtering
-- Sorting
-- Pagination
+## Features
 
-Module 3 – Shopping cart
-- Add to cart
-- Remove product
-- Increase/decrease quantity
-- Calculate subtotal
-- Cart drawer
+### Product Browsing
+- Dynamic product listing using API integration.
+- Responsive product grid.
+- Product detail pages.
+- Product ratings and reviews.
 
-Module 4 – Product details
-- Product image gallery
-- Product description
-- Size/color selection
-- Quantity
-- Add to cart
+### Search, Filter & Sort
+- Search products by name.
+- Filter products by category.
+- Sort products by price.
+- Sort products by rating.
+- Pagination for product listings.
 
-Module 5 – Wishlist
-- Add/remove favorites
-- Wishlist page
-- Wishlist count
+### Wishlist
+- Add and remove products from wishlist.
 
-Module 6 – Checkout
-- Shipping form
-- Form validations
-- Order summary
-- Mock order confirmation
+### Shopping Cart
+- Add products to cart.
+- Increase and decrease product quantity.
+- Remove products from cart.
+- Automatic subtotal calculation.
+- Cart item count in navbar.
 
-Module 7 – Authentication UI
-- Login
-- Register
-- Protected routes (mock authentication)
-- Profile
+### Checkout
+- Checkout form.
+- Form validation.
+- Order summary.
+- Demo order confirmation.
 
+### Responsive Design
+- Mobile-friendly navigation.
+- Responsive product grid.
+- Responsive layouts for desktop, tablet and mobile devices.
 
-# Tailwind CSS
+## Tech Stack
 
-## Add Tailwind CSS dependency 
-npm install tailwindcss @tailwindcss/vite
-## Update Vite.config.ts and add tailwind vite plugin
-## Import tailwind CSS in index.css
-## 
+| Technology | Purpose |
+|---|---|
+| React | UI development |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Responsive styling |
+| Redux Toolkit | Global state management |
+| React Redux | Redux integration with React |
+| React Router | Client-side routing |
+| Vite | Build tool and development server |
+| Fetch API | API integration |
+| Git & GitHub | Version control |
+
+## Project Architecture
+
+The application follows a modular component-based architecture to improve code organization, maintainability and reusability.
+
+```text
+src/
+├── components/
+│   ├── Navbar.tsx
+│   ├── Hero.tsx
+│   ├── ProductCard.tsx
+│   └── ProductFilters.tsx
+├── features/
+│   ├── cart/
+│   │   └── cartSlice.ts
+│   └── wishlist/
+│       └── wishlistSlice.ts
+├── pages/
+│   ├── HomePage.tsx
+│   ├── ProductDetailsPage.tsx
+│   ├── CartPage.tsx
+│   ├── WishlistPage.tsx
+│   └── CheckoutPage.tsx
+├── services/
+│   └── productService.ts
+├── store/
+│   └── store.ts
+├── types/
+│   └── product.ts
+├── App.tsx
+├── main.tsx
+└── index.css
+```
+
+## Frontend Concepts Demonstrated
+
+- Reusable React components.
+- Props and TypeScript interfaces.
+- React Hooks: `useState`, `useEffect`, `useMemo`.
+- Global state management with Redux Toolkit.
+- Redux reducers and actions.
+- API integration using Fetch.
+- Client-side routing.
+- Search, filtering and sorting.
+- Pagination.
+- Responsive UI development.
+- Semantic HTML and accessibility considerations.
+
+## API Integration
+
+Product data is fetched from the FakeStore API.
+
+**API:** https://fakestoreapi.com/products
