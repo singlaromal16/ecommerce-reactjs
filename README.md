@@ -2,15 +2,13 @@
 
 A modern, responsive e-commerce frontend application built with **React, TypeScript, Redux Toolkit and Tailwind CSS**. ShopNow provides a seamless shopping experience with product browsing, search, filtering, wishlist, cart management and checkout functionality.
 
-> A portfolio project demonstrating modern frontend development practices, reusable React components, state management, responsive design and API integration.
-
 ## Live Demo
 
-- **Live Website:** https://shopnow-react.vercel.app/
+**Live Website:** https://shopnow-react.vercel.app/
 
 ## Features
 
-### Product Browsing
+### Product List and Details
 - Dynamic product listing using API integration.
 - Responsive product grid.
 - Product detail pages.
