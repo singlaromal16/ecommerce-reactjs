@@ -1,3 +1,10 @@
+### Introduction
+- This is a ecommerce app named ShopNow. It is built using React, Typescript, Tailwind CSS, Redux Toolkit, React Router,
+
+### Links
+1. Site Link - https://shopnow-react.vercel.app/
+
+
 # We'll divide the project into modules so you learn each concept while building it.
 
 Module 1 – Homepage

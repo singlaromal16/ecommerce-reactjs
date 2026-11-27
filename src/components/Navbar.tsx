@@ -1,46 +1,54 @@
-import { useState } from 'react';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const cartItems = useSelector((state: RootState) => state.cart.items);
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  const navLinks = (
+    <>
+      <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
+      <Link to="/#products" onClick={() => setMenuOpen(false)}>Shop</Link>
+    </>
+  );
+
   return (
     <nav className="bg-white shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <a href="/" className="text-2xl font-bold text-green-500">
-          ShopSphere
-        </a>
 
-        {/* Desktop Navigation */}
+        <Link to="/" className="text-2xl font-bold text-green-600">
+          ShopNow
+        </Link>
+
         <div className="hidden md:flex gap-8 items-center">
-          <a href="/" className="hover:text-green-500">
-            Home
-          </a>
-          <a href="#products" className="hover:text-green-500">
-            Shop
-          </a>
-          <a href="#about" className="hover:text-green-500">
-            About
-          </a>
+          {navLinks}
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center gap-4">
-          <button aria-label="Search" className="text-xl">
-            🔍
-          </button>
-
-          <button aria-label="Wishlist" className="text-xl">
+        <div className="flex items-center gap-5">
+          <Link to="/wishlist" aria-label="Wishlist">
             ♡
-          </button>
+          </Link>
 
-          <button aria-label="Shopping cart" className="text-xl">
+          <Link to="/cart" className="relative" aria-label="Shopping cart">
             🛒
-          </button>
 
-          {/* Mobile Menu */}
+            {cartCount > 0 && (
+              <span className="absolute -top-3 -right-3 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
           <button
-            className="md:hidden text-xl"
+            className="md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
@@ -50,18 +58,9 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {menuOpen && (
         <div className="md:hidden flex flex-col gap-4 px-4 pb-4">
-          <a href="/" onClick={() => setMenuOpen(false)}>
-            Home
-          </a>
-          <a href="#products" onClick={() => setMenuOpen(false)}>
-            Shop
-          </a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
+          {navLinks}
         </div>
       )}
     </nav>
